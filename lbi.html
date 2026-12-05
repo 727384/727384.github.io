@@ -4,10 +4,10 @@
 		<link href="727384.ico" rel="icon">
 		<title>loong-big-integer</title>
 	</head>
-	<h1>loong-big-integer</h1>
+	<h1 id="top">loong-big-integer</h1>
 	一系列大整数库/头文件的结合。
 	<br>
-	最后更新：2026/11/30
+	最后更新：2026/12/5
 	<h2>目录</h2>
 	<ol>
 		<li>
@@ -43,7 +43,9 @@
 	</ol>
 	<hr>
 	<h2 id="lbi.h">lbi.h</h2>
-	这是一个大整数运算头文件，使用 C++ 编写，能表示不超过10<sup>2<sup>1024</sup></sup>的整数，并支持各种运算。
+	<a href="#top">返回顶部</a>
+	<br>
+	这是一个大数运算头文件，使用 C++ 编写，能表示不超过10<sup>2<sup>1024</sup></sup>的整数，并支持各种运算。
 	</ul>
 	<h3 id="lbi.h_function">功能</h3>
 	<h4>类</h4>
@@ -52,14 +54,29 @@
 			loong::lBI
 			<ul>
 				<li>x</li>
-				<li>e</li>
-				<li>input()</li>
-				<li>print(int a = 9, bool b = 0)</li>
+				<li>e<br>
+					用 x * 10<sub>e</sub> 来表示大数。
+				</li>
+				<li>input()<br>
+					以“底数 指数”的格式输入大数。
+				</li>
+				<li>print(int a = 9, bool b = 0)<br>
+					以指定格式）输出大数。<br>
+					参数 b 用来控制是否在输出时换行。
+				</li>
 				<li>to_str_old(int a = 9)</li>
-				<li>to_str(int a = 9)</li>
-				<li>to_c_str(int a = 9)</li>
-				<li>to_int()</li>
-				<li>format()</li>
+				<li>to_str(int a = 9)<br>
+					（以指定格式）将大数转换为字符串。
+				</li>
+				<li>to_c_str(int a = 9)<br>
+					同 to_str 函数，只不过返回的是 const char*。
+				</li>
+				<li>to_int()<br>
+					将大数转换为浮点数。溢出时返回 ±Infinity。
+				</li>
+				<li>format()<br>
+					将大数归一化为 x*10<sup>e</sup>（10 > |x| ≥ 1，e 为整数）的形式。
+				</li>
 				<li>
 					运算符重载
 					<ul>
@@ -92,9 +109,15 @@
 					构造函数
 					<ul>
 						<li>lBI()</li>
-						<li>lBI(double a)</li>
-						<li>lBI(double a, double b)</li>
-						<li>lBI(std::string a)</li>
+						<li>lBI(double a)<br>
+							从浮点数构造。
+						</li>
+						<li>lBI(double a, double b)<br>
+							以 x * 10<sup>e</sup> 的形式构造。
+						</li>
+						<li>lBI(std::string a)<br>
+							从字符串构造。
+						</li>
 					</ul>
 				</li>
 			</ul>
@@ -104,29 +127,78 @@
 	<h4>函数</h4>
 	<i>以下函数均在loong命名空间内。</i>
 	<ul>
-		<li>int_to_lBI(double a = 0)</li>
-		<li>str_to_lBI(std::string a = "")</li>
-		<li>lBI_plus(lBI a, lBI b)</li>
-		<li>lBI_minus(lBI a, lBI b)</li>
-		<li>lBI_multi(lBI a, lBI b)</li>
-		<li>lBI_div(lBI a, lBI b)</li>
-		<li>lBI_mod(lBI a, lBI b)</li>
-		<li>floor(lBI a)</li>
-		<li>ceil(lBI a)</li>
-		<li>round(lBI a)</li>
-		<li>log(lBI a)</li>
-		<li>log10(lBI a)</li>
-		<li>logx(lBI a, lBI b)</li>
-		<li>pow(lBI a, lBI b)</li>
-		<li>sqrtx(lBI a, lBI b)</li>
-		<li>hypot(lBI a, lBI b)</li>
-		<li>sqrt(lBI a)</li>
-		<li>exp(lBI a)</li>
-		<li>abs(lBI a)</li>
-		<li>reci(lBI a)</li>
-		<li>neg(lBI a)</li>
-		<li>frexp(lBI a, lBI* b)</li>
-		<li>ldexp(lBI a, lBI b)</li>
+		<li>int_to_lBI(double a = 0)<br>
+			将浮点数转换为大数。
+		</li>
+		<li>str_to_lBI(std::string a = "")<br>
+			将字符串转换为大数。
+		</li>
+		<li>lBI_plus(lBI a, lBI b)<br>
+			返回 a + b。
+		</li>
+		<li>lBI_minus(lBI a, lBI b)<br>
+			返回 a - b。
+		</li>
+		<li>lBI_multi(lBI a, lBI b)<br>
+			返回 a * b。
+		</li>
+		<li>lBI_div(lBI a, lBI b)<br>
+			返回 a / b。
+		</li>
+		<li>lBI_mod(lBI a, lBI b)<br>
+			返回 a % b。
+		</li>
+		<li>floor(lBI a)<br>
+			返回 a 向下取整后的结果。
+		</li>
+		<li>ceil(lBI a)<br>
+			返回 a 向上取整后的结果。
+		</li>
+		<li>round(lBI a)<br>
+			返回 a 四舍五入后的结果。
+		</li>
+		<li>log(lBI a)<br>
+			返回 a 的自然对数。
+		</li>
+		<li>log10(lBI a)<br>
+			返回 a 的常用对数。
+		</li>
+		<li>logx(lBI a, lBI b)<br>
+			返回 a 以 b 为底的对数。
+		</li>
+		<li>pow(lBI a, lBI b)<br>
+			返回 a<sup>b</sup>。
+		</li>
+		<li>sqrtx(lBI a, lBI b)<br>
+			返回 a 的 b 次根。
+		</li>
+		<li>hypot(lBI a, lBI b)<br>
+			返回 √(a<sup>2</sup>+b<sup>2</sup>)。
+		</li>
+		<li>sqrt(lBI a)<br>
+			返回 √a。
+		</li>
+		<li>cbrt(lBI a)<br>
+			返回 a 的立方根。
+		</li>
+		<li>exp(lBI a)<br>
+			返回 e<sup>a</sup>。
+		</li>
+		<li>abs(lBI a)<br>
+			返回 a 的绝对值。
+		</li>
+		<li>reci(lBI a)<br>
+			返回 a 的倒数。
+		</li>
+		<li>neg(lBI a)<br>
+			返回 a 的相反数。
+		</li>
+		<li>frexp(lBI a, lBI* b)<br>
+			把大数 a 分解成尾数和指数（以 2 为底）。返回值是尾数，并将指数存入 b 中。 
+		</li>
+		<li>ldexp(lBI a, lBI b)<br>
+			返回 a * 2<sup>b</sup>。
+		</li>
 		<li>cos(lBI a)</li>
 		<li>sin(lBI a)</li>
 		<li>tan(lBI a)</li>
@@ -136,30 +208,59 @@
 		<li>acos(lBI a)</li>
 		<li>asin(lBI a)</li>
 		<li>atan(lBI a)</li>
-		<li>atan2(lBI a, lBI b)</li>
-		<li>gamma(lBI a, lBI b)</li>
-		<li>fact(lBI a)</li>
-		<li>isnan(lBI a)</li>
-		<li>lBI_format(lBI a)</li>
-		<li>print_lBI(lBI a, int b, bool c)</li>
+		<li>atan2(lBI a, lBI b)<br>
+			返回对应的三角函数/双曲函数的值。
+		</li>
+		<li>gamma(lBI a)<br>
+			返回 a 的 Gamma 函数值。
+		</li>
+		<li>fact(lBI a)<br>
+			返回 a 的阶乘。
+		</li>
+		<li>isnan(lBI a)<br>
+			检查 a 是否为 NaN。
+		</li>
+		<li>lBI_format(lBI a)<br>
+			返回 a 归一化后的结果。
+		</li>
+		<li>print_lBI(lBI a, int b = 9, bool c = 0)</li>
 		<li>lBI_to_int(lBI a)</li>
 		<li>lBI_to_str_old(lBI a, int b = 9)</li>
     	<li>lBI_to_str(lBI a, int b = 9)</li>
-    	<li>lBI_to_c_str(lBI a, int b = 9)</li>
+    	<li>lBI_to_c_str(lBI a, int b = 9)<br>
+			作用与对应的成员函数相同。
+		</li>
 	</ul>
 	<i>以上函数均在loong命名空间内。</i>
 	<h4>常量</h4>
 	<ul>
-		<li>lBI_E</li>
-		<li>lBI_PI</li>
-		<li>lBI_Infinity/Infinity </li>
-		<li>lBI_Nev_Infinity/Nev_Infinity</li>
-		<li>lBI_True_Infinity/True_Infinity</li>
-		<li>lBI_Nev_True_Infinity/Nev_True_Infinity</li>
-		<li>lBI_NAN</li>
+		<li>lBI_E<br>
+			自然常数 2.718... 。
+		</li>
+		<li>lBI_PI<br>
+			圆周率 3.141... 。
+		</li>
+		<li>lBI_Infinity/Infinity<br>
+			2<sup>1024</sup>。
+		</li>
+		<li>lBI_Nev_Infinity/Nev_Infinity<br>
+			- 2<sup>1024</sup>。
+		</li>
+		<li>lBI_True_Infinity/True_Infinity<br>
+			正无穷大。
+		</li>
+		<li>lBI_Nev_True_Infinity/Nev_True_Infinity<br>
+			负无穷大。
+		</li>
+		<li>lBI_NAN<br>
+			NaN。
+		</li>
 	</ul>
 	<h3 id="lbi.h_changelog">更新日志</h3>
+	<br>
 	<ul>
+		<li>2026/12/5 UPD：修复了一些bug。</li>
+
 		<li>2026/11/30 UPD：新增loong::gamma()和loong::fact()函数。</li>
 
 		<li>2026/9/6 UPD：修复了一些bug。</li>
@@ -236,7 +337,10 @@
 		<li>2025/10/24 UPD：初次上传代码。</li>
 	</ul>
 	<h2 id="lbi_c.h">lbi_c.h</h2>
-	lbi.h的 C 语言版本。
+	<a href="#top">返回顶部</a>
+	<br>
+	lbi.h 的 C 语言版本。
+	对每个函数的详细介绍见 <a href="#lbi.h">lbi.h</a>。
 	<h3 id="lbi_c.h_function">功能</h3>
 	<h4>类</h4>
 	<ul>
@@ -284,12 +388,24 @@
 		<li>print_lBI(struct lBI a, int b, bool c)</li>
 		<li>lBI_to_int(struct lBI a)</li>
     	<li>lBI_to_str(struct lBI a, int b, char* c)</li>
-		<li>lBI_l(struct lBI a, struct lBI b)</li>
-		<li>lBI_le(struct lBI a, struct lBI b)</li>
-		<li>lBI_g(struct lBI a, struct lBI b)</li>
-		<li>lBI_ge(struct lBI a, struct lBI b)</li>
-		<li>lBI_e(struct lBI a, struct lBI b)</li>
-		<li>lBI_ne(struct lBI a, struct lBI b)</li>
+		<li>lBI_l(struct lBI a, struct lBI b)<br>
+			返回 a &lt; b。
+		</li>
+		<li>lBI_le(struct lBI a, struct lBI b)<br>
+			返回 a ≤ b。
+		</li>
+		<li>lBI_g(struct lBI a, struct lBI b)<br>
+			返回 a &gt; b。
+		</li>
+		<li>lBI_ge(struct lBI a, struct lBI b)<br>
+			返回 a ≥ b。
+		</li>
+		<li>lBI_e(struct lBI a, struct lBI b)<br>
+			返回 a = b。
+		</li>
+		<li>lBI_ne(struct lBI a, struct lBI b)<br>
+			返回 a ≠ b。
+		</li>
 	</ul>
 	<h4>常量</h4>
 	<ul>
@@ -303,6 +419,8 @@
 	</ul>
 	<h3 id="lbi_c.h_changelog">更新日志</h3>
 	<ul>
+		<li>2026/12/5 UPD：修复了一些bug。</li>
+
 		<li>2026/11/30 UPD：新增lBI_gamma()和lBI_fact()函数。</li>
 
 		<li>2026/8/30 UPD：修复了一些bug。</li>
@@ -310,6 +428,8 @@
 		<li>2026/8/28 UPD：初次上传代码。</li>
 	</ul>
 	<h2 id="lbi.py">lbi.py</h2>
+	<a href="#top">返回顶部</a>
+	<br>
 	这是一个大整数运算库，使用 Python 编写。
 	<h3 id="lbi.py_changelog">更新日志</h3>
 	<ul>

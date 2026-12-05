@@ -1,2 +1,2 @@
 # 727384.github.io
-这是个人主页。
+A homepage for [727384](https://github.com/727384) in GitHub.
