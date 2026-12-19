@@ -7,7 +7,7 @@
 	<h1 id="top">loong-big-integer</h1>
 	一系列大数库/头文件的结合。
 	<br>
-	最后更新：2026/12/13
+	最后更新：2026/12/19
 	<h2>目录</h2>
 	<ol>
 		<li>
@@ -45,7 +45,7 @@
 	<h2 id="lbi.h">lbi.h</h2>
 	<a href="#top">返回顶部</a>
 	<br>
-	这是一个大数运算头文件，使用 C++ 编写，能表示不超过10<sup>2<sup>1024</sup></sup>的整数，并支持各种运算。
+	这是一个大数运算头文件，使用 C++ 编写，能表示不超过10<sup>2<sup>1024</sup></sup>的数字，并支持各种运算。
 	</ul>
 	<h3 id="lbi.h_function">功能</h3>
 	<h4>类</h4>
@@ -133,16 +133,16 @@
 		<li>str_to_lBI(std::string a = "")<br>
 			将字符串转换为大数。
 		</li>
-		<li>lBI_plus(lBI a, lBI b)<br>
+		<li>lBI_plus/plus(lBI a, lBI b)<br>
 			返回 a + b。
 		</li>
-		<li>lBI_minus(lBI a, lBI b)<br>
+		<li>lBI_minus/minus(lBI a, lBI b)<br>
 			返回 a - b。
 		</li>
-		<li>lBI_multi(lBI a, lBI b)<br>
+		<li>lBI_multi/multi(lBI a, lBI b)<br>
 			返回 a * b。
 		</li>
-		<li>lBI_div(lBI a, lBI b)<br>
+		<li>lBI_div/div(lBI a, lBI b)<br>
 			返回 a / b。
 		</li>
 		<li>lBI_mod(lBI a, lBI b)<br>
@@ -264,7 +264,7 @@
 	</ul>
 	<h3 id="lbi.h_changelog">更新日志</h3>
 	<ul>
-		<li>2026/12/13 UPD：新增loong::tgamma()、loong::lgamma()和loong::sgn()。改善了阶乘函数的准确性。</li>
+		<li>2026/12/13 UPD：新增loong::tgamma()、loong::lgamma()和loong::sgn()。改善了阶乘函数的准确性，兼容以前的代码。</li>
 
 		<li>2026/12/5 UPD：修复了一些bug。</li>
 
@@ -442,7 +442,7 @@
 	<h2 id="lbi.py">lbi.py</h2>
 	<a href="#top">返回顶部</a>
 	<br>
-	这是一个大整数运算库，使用 Python 编写。
+	这是一个大数运算库，使用 Python 编写。
 	<h3 id="lbi.py_changelog">更新日志</h3>
 	<ul>
 		<li>2026/3/15 UPD：初次上传代码。</li>
